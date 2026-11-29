@@ -1,12 +1,12 @@
-runtime: python39
+# Muestra de App Engine. El entorno de las prácticas es el
+# contenedor de desarrollo (Python 3.15). Ajusta el runtime al que
+# ofrezca App Engine al desplegar.
+runtime: python313
 
-# [START gae_python38_cloudsql_config]
-# [START gae_python3_cloudsql_config]
-env_variables:
-#  CLOUD_SQL_USERNAME: pythonistaio
-#  CLOUD_SQL_PASSWORD: Op3n5t4ckCDMX
-# CLOUD_SQL_DATABASE_NAME: py261
-# CLOUD_SQL_CONNECTION_NAME: py261-2207:us-central1:pythonista-dev
-# [END gae_python3_cloudsql_config]
-# [END gae_python38_cloudsql_config]
-
+# Credenciales de Cloud SQL: no se escriben en este archivo.
+# En local, copia .env.example a .env y define:
+#   CLOUD_SQL_USERNAME, CLOUD_SQL_PASSWORD,
+#   CLOUD_SQL_DATABASE_NAME, CLOUD_SQL_CONNECTION_NAME
+# En App Engine, referéncialas desde Secret Manager, por ejemplo:
+# env_variables:
+#   CLOUD_SQL_PASSWORD: "projects/PROJECT_ID/secrets/CLOUD_SQL_PASSWORD/versions/latest"
