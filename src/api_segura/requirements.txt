@@ -1,5 +1,7 @@
-fastapi
-SQLAlchemy
-uvicorn
-fastapi-users[sqlalchemy2]
-typer
+fastapi==0.165.0
+sqlalchemy==2.1.9
+uvicorn==0.55.0
+pydantic==2.14.4
+typer==0.29.3
+aiosqlite==0.22.1
+# fastapi-users 15 exige SQLAlchemy <2.1; no se instala junto al pin 2.1.9 del curso.
