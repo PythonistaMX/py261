@@ -1,16 +1,16 @@
 {
-  "interactiveLogin": true,
+  "interactiveLogin": false,
   "tokenCallbacks": [
     {
       "issuerId": "default",
-      "tokenExpiry": 3600,
+      "tokenExpiry": 900,
       "requestMappings": [
         {
           "requestParam": "client_id",
           "match": "py261-clase",
           "claims": {
-            "sub": "${clientId}",
-            "aud": ["py261-api"]
+            "sub": "alumno-py261",
+            "aud": ["py261-clase"]
           }
         }
       ]

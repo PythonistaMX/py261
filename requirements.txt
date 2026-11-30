@@ -4,8 +4,12 @@ uvicorn==0.55.0
 sqlalchemy==2.1.9
 alembic==1.20.1
 pydantic==2.14.4
+pydantic-settings==2.16.3
 httpx==0.29.0
 requests==2.34.2
+pyjwt==2.15.1
+cryptography==50.0.2
+python-multipart==0.0.34
 pyyaml==6.0.4
 jsonschema==4.26.0
 aiosqlite==0.22.1
