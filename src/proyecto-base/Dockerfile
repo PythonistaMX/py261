@@ -1,4 +1,4 @@
-FROM python
+FROM python:3.15-slim-trixie
 RUN mkdir /demo
 COPY requirements.txt /demo/
 ADD ./app /demo/app

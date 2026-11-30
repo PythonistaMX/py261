@@ -1,0 +1,34 @@
+{
+  "name": "py261 · APIs asíncronas (Pythonista)",
+  "dockerComposeFile": "docker-compose.yml",
+  "service": "app",
+  "workspaceFolder": "/workspaces/py261",
+  "postCreateCommand": "python -m pip install --upgrade pip && pip install --no-cache-dir -r requirements.txt",
+  "forwardPorts": [
+    8000,
+    8080
+  ],
+  "portsAttributes": {
+    "8000": {
+      "label": "Uvicorn",
+      "onAutoForward": "notify"
+    },
+    "8080": {
+      "label": "OIDC (mock-oauth2-server)",
+      "onAutoForward": "silent"
+    }
+  },
+  "customizations": {
+    "vscode": {
+      "settings": {
+        "python.defaultInterpreterPath": "/usr/local/bin/python",
+        "jupyter.notebookFileRoot": "${fileDirname}"
+      },
+      "extensions": [
+        "ms-python.python",
+        "ms-python.vscode-pylance",
+        "ms-toolsai.jupyter"
+      ]
+    }
+  }
+}
