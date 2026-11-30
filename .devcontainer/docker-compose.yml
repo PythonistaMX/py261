@@ -1,0 +1,38 @@
+# El espacio de trabajo usa Python 3.15. El emisor OIDC es local (servicio oidc).
+# Imagen fijada por etiqueta 7.0.2 y digest sha256, verificada en ghcr.io.
+services:
+  app:
+    image: mcr.microsoft.com/devcontainers/python:3-3.15-trixie
+    volumes:
+      - ..:/workspaces/py261:cached
+    command: sleep infinity
+    depends_on:
+      oidc:
+        condition: service_healthy
+    environment:
+      OIDC_ISSUER: http://oidc:8080/default
+
+  oidc:
+    image: ghcr.io/navikt/mock-oauth2-server:7.0.2@sha256:95966a61e512c003daa3c884623665c2bbf04f46f85ce97d7ee659384d804202
+    ports:
+      - "8080:8080"
+    environment:
+      # El valor por omisión del JVM puede ser :: y no escuchar en IPv4 de Compose.
+      SERVER_HOSTNAME: "0.0.0.0"
+      JSON_CONFIG_PATH: /config/config.json
+    volumes:
+      - ./mock-oauth2-config.json:/config/config.json:ro
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "wget",
+          "-q",
+          "-O",
+          "/dev/null",
+          "http://127.0.0.1:8080/default/.well-known/openid-configuration",
+        ]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 15s
